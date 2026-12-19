@@ -22,7 +22,7 @@ function parsePagination(query) {
 
 export const createLead = async (req, res) => {
   try {
-    const { name, email, phone, message } = req.body;
+    const { name, email, phone, message, projectName } = req.body;
 
     if (!name?.trim()) {
       return res.status(400).json({ success: false, message: "Name is required" });
@@ -37,11 +37,14 @@ export const createLead = async (req, res) => {
       return res.status(400).json({ success: false, message: "Message is required" });
     }
 
+
+
     const lead = await leadModel.create({
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
       message: message.trim(),
+      projectName: String(projectName || "").trim(),
     });
 
     res.status(201).json({ success: true, message: "Enquiry received", lead });

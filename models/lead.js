@@ -6,6 +6,7 @@ const leadSchema = new mongoose.Schema(
     email: { type: String, required: true, trim: true },
     phone: { type: String, required: true, trim: true },
     message: { type: String, required: true, trim: true },
+    projectName: { type: String, default: "", trim: true },
   },
   { timestamps: true }
 );
